@@ -1,0 +1,17 @@
+%% Title: 1-Second Multi-Cloud Spot, GPU & Egress Financial Arbitrage Engine
+%% Scope: Evaluates live compute spot prices, egress tariffs, and P99 RTT latency across AWS, Azure, and GCP every 1,000ms to trigger profitable migrations.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef feed fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef calc fill:#0f172a,stroke:#f59e0b,stroke-width:3px,color:#fef3c7
+    classDef act fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    P_AWS["AWS Spot + Egress API<br/>H100 Spot: $4.85/hr (Spiked +42%)<br/>RTT: 34ms"]:::feed
+    P_AZ["Azure Spot + Egress API<br/>NDv5 H100: $3.60/hr<br/>RTT: 21ms"]:::feed
+    P_GCP["GCP Spot + Egress API<br/>A3 H100: $2.95/hr (-39% Cheaper)<br/>RTT: 14ms"]:::feed
+
+    OPT["Multi-Objective Utility Solver<br/>NetSavings = (DeltaPrice * RemainingHours)<br/>- MigrationEgressCost > MinROIThreshold"]:::calc
+    EXEC["Execute Live Teleport: AWS -> GCP<br/>Payback Achieved in 4.2 Minutes"]:::act
+
+    P_AWS & P_AZ & P_GCP -->|"1Hz Poll"| OPT
+    OPT -->|"Utility Score +89.4"| EXEC

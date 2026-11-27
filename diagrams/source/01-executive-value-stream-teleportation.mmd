@@ -1,0 +1,19 @@
+%% Title: Executive Value Stream: Real-Time Multi-Cloud Arbitrage & Sub-500ms State Teleportation
+%% Scope: Treats AWS, Azure, and GCP as interchangeable compute commodities—teleporting live stateful workloads in <500ms with zero dropped TCP packets.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef mkt fill:#1e3a8a,stroke:#60a5fa,stroke-width:3px,color:#eff6ff
+    classDef brain fill:#312e81,stroke:#a855f7,stroke-width:3px,color:#faf5ff
+    classDef tele fill:#0f172a,stroke:#38bdf8,stroke-width:3px,color:#f8fafc
+    classDef live fill:#064e3b,stroke:#10b981,stroke-width:3px,color:#ecfdf5
+
+    POLL["1. 1-Second Market & Telemetry Bus<br/>AWS Spot/GPU + Azure Spot + GCP Preemptible<br/>+ BGP RTT Latency + Kernel eBPF Probes"]:::mkt
+    DECIDE["2. Autonomous Arbitrage Engine<br/>Detects +38% AWS Spot Spike or +18ms RTT<br/>Selects GCP us-east4 Optimal Target"]:::brain
+    CRIU["3. CRIU Dirty-Page Pre-Copy<br/>Streams RAM Pages + TCP Socket State<br/>Over WireGuard/QUIC Mesh (410ms)"]:::tele
+    EBPF["4. eBPF XDP Zero-Drop Cutover<br/>Atomic VIP/Anycast Socket Rebinding<br/>0 Dropped TCP Packets (38ms Freeze)"]:::tele
+    LIVE["5. Live Workload on GCP + Shamir Proof<br/>Active Sessions + DB + GPU Inference Intact<br/>3-Cloud Key Shares Rotated & WORM Sealed"]:::live
+
+    POLL -->|"1Hz Price & RTT Stream"| DECIDE
+    DECIDE -->|"Trigger Teleportation (<500ms)"| CRIU
+    CRIU -->|"Final Dirty Page Sync"| EBPF
+    EBPF -->|"Atomic Cutover"| LIVE

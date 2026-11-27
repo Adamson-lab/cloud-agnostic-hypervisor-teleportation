@@ -1,0 +1,17 @@
+%% Title: Single-Cloud Hypervisor Root Compromise Survival & Autonomous Eviction Flow
+%% Scope: Demonstrates what happens when an attacker compromises root/hypervisor access inside AWS: zero data leaked and automatic shard rotation to Azure + GCP.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant Attacker as Rogue Actor (Owns AWS Root)
+    participant AWS as Compromised AWS Account (Shard 1)
+    participant Mesh as CAH Zero-Trust Attestation Mesh
+    participant Azure as Azure Enclave (Shard 2)
+    participant GCP as GCP Enclave (Shard 3)
+
+    Attacker->>AWS: Dump Memory & KMS Storage (Captures Shard 1)
+    Note over Attacker,AWS: Information-Theoretic Proof: 1 of 3 Shards = 0 Bits of Plaintext
+    Mesh->>AWS: Detect TPM/Nitro Quote Attestation Anomaly
+    Mesh->>Azure: Revoke AWS Shard 1 & Reconstruct via Shard 2 + Shard 3
+    Mesh->>GCP: Mint Fresh Polynomial Shares (Shard 2' on Azure, Shard 3' on GCP, Shard 4' on OCI)
+    Note over Azure,GCP: Compromised Cloud Permanently Excommunicated in 180ms

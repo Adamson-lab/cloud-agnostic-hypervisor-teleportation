@@ -1,0 +1,16 @@
+%% Title: Tamper-Evident Merkle Audit Ledger for Every Teleportation, Key Split & Cost Save
+%% Scope: Records cryptographic proofs of every cross-cloud migration, Shamir shard rotation, and spot-arbitrage dollar saved for CFO and regulatory audit.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef ev fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef tree fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef worm fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    E1["Leaf 1: CRIU Memory Digest & 38ms Freeze Proof"]:::ev
+    E2["Leaf 2: Shamir 2-of-3 Shard Rotation Receipt"]:::ev
+    E3["Leaf 3: Spot Arbitrage Net Savings ($14,820)"]:::ev
+
+    M["SHA-256 Merkle Audit Tree"]:::tree
+    WORM["Tri-Cloud Immutable WORM Storage<br/>(AWS S3 Lock + Azure Blob Lock + GCS Lock)"]:::worm
+
+    E1 & E2 & E3 --> M --> WORM

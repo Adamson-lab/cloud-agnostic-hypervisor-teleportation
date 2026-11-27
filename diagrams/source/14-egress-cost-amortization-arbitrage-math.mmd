@@ -1,0 +1,17 @@
+%% Title: Cross-Cloud Data Egress Tariff vs. Compute Savings Arbitrage Decision Matrix
+%% Scope: Prevents naive arbitrage thrashing by mathematically modeling AWS/Azure/GCP internet egress fees against projected compute savings duration.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef in fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef math fill:#0f172a,stroke:#f59e0b,stroke-width:3px,color:#fef3c7
+    classDef dec fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+    classDef hold fill:#7f1d1d,stroke:#f87171,stroke-width:2px,color:#fef2f2
+
+    VARS["Inputs:<br/>RAM Footprint: 8 GB (Zstd -> 2.4 GB)<br/>Egress Tariff: $0.08/GB ($0.192 One-Time)<br/>Compute Savings: $1.90/hr"]:::in
+    FORMULA["Break-Even Time = $0.192 / $1.90/hr<br/>= 6.06 Minutes"]:::math
+    GO["Approve Teleportation<br/>(Expected Runtime > 6.06m -> Net Profit)"]:::dec
+    NO["Hold on Current Cloud<br/>(Avoid Egress Thrashing)"]:::hold
+
+    VARS --> FORMULA
+    FORMULA -->|"Predicted Hold >= 15m"| GO
+    FORMULA -->|"Volatile Short Spike"| NO

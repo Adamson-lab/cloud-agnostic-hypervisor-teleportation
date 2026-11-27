@@ -1,0 +1,5 @@
+*                                       @Adamson-lab
+/src/ebpf_packet_router/                @Adamson-lab
+/src/shamir_blast_radius/               @Adamson-lab
+/policies/tla-formal-specs/             @Adamson-lab
+/docs/04-adr/                           @Adamson-lab

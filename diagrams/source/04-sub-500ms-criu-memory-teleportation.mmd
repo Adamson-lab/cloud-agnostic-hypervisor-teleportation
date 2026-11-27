@@ -1,0 +1,21 @@
+%% Title: Sub-500ms CRIU Iterative Dirty-Page Memory & Socket Teleportation Sequence
+%% Scope: Migrates live RAM pages, open file descriptors, GPU contexts, and established TCP connections across clouds with a 38ms freeze window.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant Src as AWS Source Node (CRIU + eBPF)
+    participant Mesh as Encrypted QUIC / WireGuard Tunnel
+    participant Dst as GCP Target Node (CRIU + eBPF)
+    participant Client as Live TCP Client (Zero Drop)
+
+    Client->>Src: Active TLS/TCP Stream (Sequence #88412)
+    Note over Src,Dst: Phase 1: Iterative Background Pre-Copy (370ms, Workload Still Running)
+    Src->>Mesh: Stream Base RAM Pages (8 GB compressed via Zstd)
+    Mesh->>Dst: Pre-populate Process Address Space
+    Src->>Mesh: Stream Iterative Dirty RAM Pages (Pass 2 & Pass 3)
+    Note over Src,Dst: Phase 2: Atomic Freeze & TCP_REPAIR Cutover (38ms)
+    Src->>Src: Freeze Process + Extract TCP_REPAIR Socket Queues
+    Src->>Mesh: Flush Final 14 MB Dirty Delta + Socket State
+    Mesh->>Dst: Restore Process + Inject Exact TCP Seq/Ack State
+    Dst->>Dst: Update eBPF XDP Map -> Steer Client VIP to GCP
+    Client->>Dst: Next TCP Packet Arrives Seamlessly (Total Downtime: 38ms)

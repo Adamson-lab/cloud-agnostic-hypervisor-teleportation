@@ -1,0 +1,6 @@
+commodity_gpu_pools:
+  - tier: H100-80GB-SXM5
+    aws: p5.48xlarge (us-east-1)
+    azure: Standard_ND96isr_H100_v5 (eastus2)
+    gcp: a3-highgpu-8g (us-east4)
+    interconnect_rtt_ms: 1.8

@@ -1,0 +1,4 @@
+Control_ID,Framework,Requirement,CAH_Technical_Control,Verified_Evidence
+DORA-ART-28,EU DORA,ICT Third-Party Concentration & Exit Strategy,Sub-500ms Live Workload Teleportation Across AWS/Azure/GCP,Teleport Benchmark Receipt
+NIST-SC-12,NIST SP 800-53 Rev 5,Cryptographic Key Establishment & Split Knowledge,GF(256) Shamir 2-of-3 Threshold Across Nitro/SEV-SNP/TDX,Shamir Breach Drill Proof
+FEDRAMP-SC-7,FedRAMP High,Boundary Protection & Sovereign Routing Fencing,BGP & Cryptographic Jurisdictional Fencing (US-Only Ring),OPA Sovereignty Evaluation

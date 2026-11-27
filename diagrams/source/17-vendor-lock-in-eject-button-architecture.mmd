@@ -1,0 +1,15 @@
+%% Title: The CTO 'Cloud Eject Button': 60-Second Full Estate Evacuation Architecture
+%% Scope: Allows an enterprise CTO to evacuate 100% of compute and state off a hyperscaler during contract renewal disputes or systemic outages.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant CTO as Enterprise CTO / Incident Commander
+    participant CAH as CAH Control Plane
+    participant AWS as Target Eviction Cloud (AWS)
+    participant Multi as GCP + Azure Absorber Fleet
+
+    CTO->>CAH: Execute `cah evict --provider aws --mode zero-downtime`
+    CAH->>Multi: Pre-warm Spot/On-Demand Capacity & Anycast VIPs
+    CAH->>AWS: Drain Ingress & Stream Parallel CRIU + WAL Snapshots
+    AWS->>Multi: Teleport Active Containers, Sessions & Shamir Shards
+    CAH->>AWS: Cordoned & Deprovisioned (AWS Run-Rate = $0/hr)

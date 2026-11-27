@@ -1,0 +1,17 @@
+%% Title: Live LLM / AI Inference GPU KV-Cache & CUDA Context Teleportation
+%% Scope: Checkpoints active vLLM / Triton GPU VRAM KV-caches via CRIU CUDA plugin and resumes token generation on cheaper H100/B200 spot GPUs mid-stream.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+sequenceDiagram
+    autonumber
+    participant User as Enterprise AI API Client
+    participant AWS_GPU as AWS H100 Node ($4.85/hr)
+    participant CRIU_CUDA as CRIU + NVIDIA CUDA Checkpoint
+    participant GCP_GPU as GCP A3 H100 Node ($2.95/hr)
+
+    User->>AWS_GPU: Streaming LLM Inference Request (4,096 Token Context)
+    AWS_GPU-->>User: Tokens 1..512 Streamed
+    Note over AWS_GPU,GCP_GPU: AWS H100 Spot Price Spikes -> Arbitrage Triggered
+    AWS_GPU->>CRIU_CUDA: Checkpoint GPU VRAM KV-Cache + CUDA Streams
+    CRIU_CUDA->>GCP_GPU: Transfer Compressed KV-Cache Over 100GbE Mesh
+    GCP_GPU->>GCP_GPU: Restore CUDA Context & Rebind eBPF Socket
+    GCP_GPU-->>User: Tokens 513..2048 Streamed Without Recomputing Prefill

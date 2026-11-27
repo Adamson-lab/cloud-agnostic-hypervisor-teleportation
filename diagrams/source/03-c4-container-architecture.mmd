@@ -1,0 +1,20 @@
+%% Title: C4 Level 2: Container Architecture — Control Plane, Kernel Data Plane & State Mesh
+%% Scope: Shows internal microservices, kernel-space eBPF/XDP hooks, CRIU memory teleporters, and Shamir secret-sharing engines.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef ctrl fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef kern fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef sec fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
+
+    ARB["1Hz Spot & Latency Arbitrage Engine<br/>(Multi-Objective Cost + RTT Optimizer)"]:::ctrl
+    PRED["Predictive Failure AI + OpenTofu Generator<br/>(eBPF Kernel & BGP Anomaly Forecaster)"]:::ctrl
+    TELE["CRIU Live Memory & Socket Teleporter<br/>(Iterative Pre-Copy + TCP_REPAIR)"]:::kern
+    EBPF["eBPF / XDP Kernel Packet Router<br/>(Sub-Millisecond Anycast/QUIC Steering)"]:::kern
+    SHAMIR["Shamir 2-of-3 Threshold Engine<br/>(GF(256) Key & State Splitter)"]:::sec
+    LEDGER[("Tamper-Evident Merkle Ledger<br/>(Tri-Cloud WORM Audit Store)")]:::sec
+
+    ARB -->|"Select Optimal Cloud Target"| TELE
+    PRED -->|"Pre-Emptive Evacuation Trigger"| TELE
+    TELE -->|"Coordinate Atomic Socket Freeze"| EBPF
+    TELE <-->|"Re-Key & Re-Shard State"| SHAMIR
+    ARB & TELE & PRED -->|"Append Cryptographic Proof"| LEDGER

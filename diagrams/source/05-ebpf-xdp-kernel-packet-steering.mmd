@@ -1,0 +1,18 @@
+%% Title: eBPF / XDP Kernel-Level Zero-Drop Packet Steering & TCP_REPAIR Architecture
+%% Scope: Intercepts packets at the NIC driver layer (XDP_DRV) before sk_buff allocation—rerouting live sessions in nanoseconds without load-balancer connection resets.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef nic fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef xdp fill:#312e81,stroke:#a855f7,stroke-width:3px,color:#faf5ff
+    classDef dst fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    NIC["Physical / SR-IOV Network Interface<br/>(100GbE Line-Rate Ingress)"]:::nic
+    XDP["eBPF XDP Hook (Driver Layer)<br/>BPF_MAP_TYPE_HASH: SessionID -> TargetCloudVIP"]:::xdp
+    LOCAL["Local Linux Kernel TCP Stack<br/>(Active Prior to Teleport Cutover)"]:::nic
+    ENCAP["Geneve / WireGuard Outer Header Encap<br/>(Preserves Inner Client IP + TCP Seq/Ack)"]:::dst
+    GCP_NODE["GCP Target Node XDP Decap<br/>Injects Packet into Restored TCP_REPAIR Socket"]:::dst
+
+    NIC -->|"Zero-Copy Frame"| XDP
+    XDP -->|"State == LOCAL"| LOCAL
+    XDP -->|"State == TELEPORTED"| ENCAP
+    ENCAP -->|"Cross-Cloud Private Backbone"| GCP_NODE

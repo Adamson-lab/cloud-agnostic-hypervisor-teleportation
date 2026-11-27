@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0-CAH-DORA-MERKLE-WORM",
+  "sealed_at_utc": "2026-11-27T15:39:27.085942+00:00",
+  "merkle_root_sha256": "a5b9bff10da8fc29f473c610cd1b58796f6c1975b837685abee0ad94906488ef",
+  "worm_anchors": [
+    "s3://adamson-lab-cah-worm/proofs/a5b9bff10da8fc29.json",
+    "https://adamsonlabcahworm.blob.core.windows.net/proofs/a5b9bff10da8fc29.json",
+    "gs://adamson-lab-cah-worm-gcp/proofs/a5b9bff10da8fc29.json"
+  ],
+  "teleport_record": {
+    "decision": "TELEPORT_EXECUTED",
+    "workload": "llm-inference-vllm-prod",
+    "arbitrage_economics": {
+      "from_cloud": "aws",
+      "to_cloud": "gcp",
+      "hourly_savings_usd": 1.9,
+      "one_time_egress_cost_usd": 0.192,
+      "net_savings_usd": 11.208,
+      "break_even_minutes": 6.06,
+      "latency_improvement_ms": 20.0
+    },
+    "teleport_metrics": {
+      "workload": "llm-inference-vllm-prod",
+      "source_cloud": "aws",
+      "target_cloud": "gcp",
+      "ram_footprint_gb": 8.0,
+      "zstd_transferred_gb": 2.4,
+      "precopy_duration_ms": 372.0,
+      "atomic_freeze_window_ms": 38.0,
+      "total_teleport_latency_ms": 410.0,
+      "sla_500ms_passed": true,
+      "active_tcp_sessions_preserved": 12400,
+      "dropped_tcp_packets": 0,
+      "criu_memory_state_digest": "sha256:3102771c9a864f47f90af08d8d994016b5ca6b79470d31f64d899c397a992dbc"
+    },
+    "audit_leaves": [
+      {
+        "workload": "llm-inference-vllm-prod",
+        "source_cloud": "aws",
+        "target_cloud": "gcp",
+        "ram_footprint_gb": 8.0,
+        "zstd_transferred_gb": 2.4,
+        "precopy_duration_ms": 372.0,
+        "atomic_freeze_window_ms": 38.0,
+        "total_teleport_latency_ms": 410.0,
+        "sla_500ms_passed": true,
+        "active_tcp_sessions_preserved": 12400,
+        "dropped_tcp_packets": 0,
+        "criu_memory_state_digest": "sha256:3102771c9a864f47f90af08d8d994016b5ca6b79470d31f64d899c397a992dbc"
+      },
+      {
+        "cryptographic_scheme": "Shamir-Secret-Sharing-GF(256)-Threshold-2-of-3",
+        "aws_root_compromise_simulated": false,
+        "readable_plaintext_leaked_in_aws_bytes": 0,
+        "autonomous_eviction_action": "REVOKED_AWS_SHARD_1_AND_ROTATED_TO_AZURE_GCP",
+        "reconstructed_from_surviving_clouds": true,
+        "cloud_shard_distribution": {
+          "aws_nitro_enclave": {
+            "x": 1,
+            "hex": "91a292bd524cb6801908d48de5394ddfa0a23bf87adc6bb9a330ac60a09d5630"
+          },
+          "azure_sev_snp_vm": {
+            "x": 2,
+            "hex": "f38ec99d5b4ab8446240c4d61287666aad28ba2429d4833f9b8bbf0fae567dbd"
+          },
+          "gcp_confidential_space": {
+            "x": 3,
+            "hex": "246309745c484bf14b783d16b6ed7ff05fa7c5991825dbb47ae2472a5de664c6"
+          }
+        }
+      },
+      {
+        "tla_invariants": {
+          "NoDualPrimarySplitBrain": "VERIFIED_TRUE",
+          "ZeroPacketLossCutover": "VERIFIED_TRUE",
+          "ShamirQuorumPreserved": "VERIFIED_TRUE"
+        },
+        "opa": "PASSED (SovereignRegion + ConfidentialCompute)"
+      }
+    ]
+  }
+}

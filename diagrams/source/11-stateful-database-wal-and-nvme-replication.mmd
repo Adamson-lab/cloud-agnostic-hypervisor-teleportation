@@ -1,0 +1,15 @@
+%% Title: Stateful Database & In-Memory Cache Teleportation (CRIU + Asynchronous/Sync WAL Tail)
+%% Scope: Pairs CRIU process memory migration for Redis/in-memory engines with sub-second NVMe block delta streaming for PostgreSQL/Vector DBs.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart LR
+    classDef db1 fill:#78350f,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
+    classDef sync fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef db2 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    SRC_DB["AWS Primary Stateful Pod<br/>Redis 16GB RAM + PostgreSQL NVMe"]:::db1
+    WAL["Zero-Copy NVMe Block & WAL Streamer<br/>+ CRIU RAM Page Delta Pipeline"]:::sync
+    DST_DB["GCP Restored Stateful Pod<br/>Exact LSN + Exact RAM Heap + Open Sockets"]:::db2
+
+    SRC_DB -->|"1. Continuous Block & WAL Mirror"| WAL
+    SRC_DB -->|"2. 38ms CRIU Memory & Socket Cutover"| WAL
+    WAL -->|"3. Promote Primary (RPO = 0 Bytes)"| DST_DB

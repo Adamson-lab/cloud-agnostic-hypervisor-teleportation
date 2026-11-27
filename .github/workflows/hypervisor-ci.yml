@@ -1,0 +1,26 @@
+name: Cloud-Agnostic Hypervisor & Teleportation Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-arbitrage-teleport-and-shamir:
+    name: Sub-500ms Teleportation, GF(256) Shamir & Self-Healing Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Control Plane & Cryptographic Engines
+        run: make lint
+      - name: Run Unit, Chaos & Cryptographic Test Suite
+        run: make test
+      - name: Execute Live Arbitrage, Shamir Breach Drill & Verify Merkle Proof
+        run: make demo && make verify

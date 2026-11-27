@@ -1,0 +1,18 @@
+%% Title: Global BGP Anycast & QUIC Connection-ID Migration Across Hyperscaler Edges
+%% Scope: Combines RFC 9000 QUIC Connection ID migration with eBPF Anycast GRE/Geneve tunnels so mobile and enterprise clients never experience a socket reset.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef cli fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef edge fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef c1 fill:#78350f,stroke:#f59e0b,stroke-width:2px,color:#fef3c7
+    classDef c2 fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    CLIENT["Global Enterprise Client<br/>Anycast VIP: 198.51.100.42 | QUIC CID: 0x9F82A1"]:::cli
+    EDGE["Equinix / Cloudflare Anycast PoP<br/>(BGP ECMP + eBPF Programmable Mux)"]:::edge
+
+    AWS_POP["AWS us-east-1 Endpoint<br/>(Pre-Teleport Active Path)"]:::c1
+    GCP_POP["GCP us-east4 Endpoint<br/>(Post-Teleport Active Path)"]:::c2
+
+    CLIENT -->|"Encrypted QUIC / TCP"| EDGE
+    EDGE -.->|"Drained & Closed (t = 0ms)"| AWS_POP
+    EDGE ==>|"Atomic Flow Steering (t = 38ms)"| GCP_POP

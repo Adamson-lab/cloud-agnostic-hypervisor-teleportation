@@ -1,0 +1,26 @@
+%% Title: C4 Level 1: System Context — Cloud-Agnostic Hypervisor & Arbitrage Control Plane
+%% Scope: Defines C-suite stakeholders, cloud hyperscaler commodity pools, kernel eBPF data planes, and cryptographic state meshes.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef actor fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#eff6ff
+    classDef core fill:#0f172a,stroke:#a855f7,stroke-width:3px,color:#faf5ff
+    classDef ext fill:#1f2937,stroke:#9ca3af,stroke-width:2px,color:#f3f4f6
+
+    CTO["CTO and VP Infrastructure<br/>(Exercise Cloud Eject Button & Leverage)"]:::actor
+    CFO["CFO and FinOps Treasury<br/>(Capture Real-Time Spot & Egress Arbitrage)"]:::actor
+    CISO["CISO and Chief Risk Officer<br/>(Enforce 3-Cloud Shamir Breach Containment)"]:::actor
+
+    CAH["Cloud-Agnostic Hypervisor (CAH)<br/>Autonomous Arbitrage & Teleportation Engine<br/>[Go + Python + eBPF/XDP + CRIU + OPA]"]:::core
+
+    AWS["AWS Commodity Compute & GPU Pool<br/>(EC2 Spot / H100 / EKS)"]:::ext
+    AZ["Azure Commodity Compute & GPU Pool<br/>(Azure Spot / NDv5 / AKS)"]:::ext
+    GCP["GCP Commodity Compute & GPU Pool<br/>(Spot VMs / A3 H100 / GKE)"]:::ext
+    GIT["Self-Rewriting OpenTofu / GitOps<br/>(Formal TLA+ & OPA Verified PRs)"]:::ext
+
+    CTO -->|"1. Set SLA & Arbitrage Guardrails"| CAH
+    CFO -->|"2. Audit Real-Time Savings Ledger"| CAH
+    CISO -->|"3. Verify 2-of-3 Shamir Key Threshold"| CAH
+    CAH <-->|"4a. Live CRIU + eBPF + Shamir Shard 1"| AWS
+    CAH <-->|"4b. Live CRIU + eBPF + Shamir Shard 2"| AZ
+    CAH <-->|"4c. Live CRIU + eBPF + Shamir Shard 3"| GCP
+    CAH -->|"5. Hot-Patch Predictive Infra PR"| GIT

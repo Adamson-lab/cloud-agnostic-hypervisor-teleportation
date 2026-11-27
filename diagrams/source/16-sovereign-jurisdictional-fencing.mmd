@@ -1,0 +1,26 @@
+%% Title: Jurisdictional Sovereignty Fencing (EU DORA / GDPR vs. US FedRAMP High)
+%% Scope: Restricts workload teleportation strictly within legal sovereign boundaries (e.g., Frankfurt AWS <-> Frankfurt GCP <-> Amsterdam Azure).
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef eu fill:#064e3b,stroke:#34d399,stroke-width:3px,color:#ecfdf5
+    classDef us fill:#1e3a8a,stroke:#60a5fa,stroke-width:3px,color:#eff6ff
+
+    subgraph EU_RING["EU SOVEREIGN ARBITRAGE RING (GDPR / DORA)"]
+        E1["AWS eu-central-1 (Frankfurt)"]:::eu
+        E2["GCP europe-west3 (Frankfurt)"]:::eu
+        E3["Azure westeurope (Amsterdam)"]:::eu
+        E1 <-->|"Sub-4ms Fiber"| E2
+        E2 <-->|"Sub-7ms Fiber"| E3
+        E1 <-->|"Sub-8ms Fiber"| E3
+    end
+
+    subgraph US_RING["US FEDERAL / REGULATED RING (FedRAMP)"]
+        U1["AWS us-east-1 (N. Virginia)"]:::us
+        U2["GCP us-east4 (N. Virginia)"]:::us
+        U3["Azure eastus2 (Virginia)"]:::us
+        U1 <-->|"Sub-2ms Fiber"| U2
+        U2 <-->|"Sub-2ms Fiber"| U3
+        U1 <-->|"Sub-2ms Fiber"| U3
+    end
+
+    EU_RING -.->|"HARD CRYPTOGRAPHIC & BGP FENCE (Zero Cross-Border Teleport)"| US_RING

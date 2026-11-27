@@ -1,0 +1,16 @@
+%% Title: Hardware-Rooted SPIFFE / SPIRE & Confidential Computing Attestation Across Clouds
+%% Scope: Verifies AWS Nitro, Azure SEV-SNP, and GCP Confidential Space hardware quotes before allowing a teleported workload to receive Shamir key shares.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef hw fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
+    classDef spire fill:#312e81,stroke:#a855f7,stroke-width:2px,color:#faf5ff
+    classDef svid fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    TEE1["AWS Nitro Enclave PCR Quote"]:::hw
+    TEE2["Azure AMD SEV-SNP Attestation Report"]:::hw
+    TEE3["GCP Intel TDX / vTPM Quote"]:::hw
+
+    SPIRE["Federated SPIRE Control Plane<br/>Verifies Binary Hash + Hardware Root of Trust"]:::spire
+    SVID["Short-Lived X.509 SPIFFE SVID (TTL 5m)<br/>Authorizes Shamir k-of-n Key Reconstruction"]:::svid
+
+    TEE1 & TEE2 & TEE3 --> SPIRE --> SVID

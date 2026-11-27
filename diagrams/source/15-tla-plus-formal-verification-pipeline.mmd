@@ -1,0 +1,15 @@
+%% Title: TLA+ Formal Verification & OPA Policy Gate for Self-Rewriting Infrastructure
+%% Scope: Mathematically proves that auto-generated OpenTofu patches never violate split-brain safety, quorum invariants, or regulatory data residency.
+%% Author: Favour Ikeoluwa Adamson (Chief Enterprise Architect)
+flowchart TB
+    classDef gen fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#eef2ff
+    classDef tla fill:#0f172a,stroke:#f59e0b,stroke-width:3px,color:#fef3c7
+    classDef opa fill:#0c4a6e,stroke:#38bdf8,stroke-width:2px,color:#f0f9ff
+    classDef ok fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#ecfdf5
+
+    HCL["AI-Synthesized OpenTofu Patch"]:::gen
+    TLA["TLC Model Checker (TLA+ Spec)<br/>Proves: NoDualPrimary AND ZeroPacketLoss"]:::tla
+    OPA["OPA Rego Compliance Gate<br/>Proves: SovereignRegion AND Shamir3Cloud"]:::opa
+    MERGE["Signed Auto-Merge & Hot-Patch Apply"]:::ok
+
+    HCL --> TLA --> OPA --> MERGE
